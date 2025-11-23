@@ -1,0 +1,65 @@
+Complete Single File Processing Log
+Started at: 2025-10-23 15:04:00
+================================================================================
+[2025-10-23 15:04:00] Testing Complete Single File Processing Pipeline
+[2025-10-23 15:04:00] ================================================================================
+[2025-10-23 15:04:00] Using device: cpu
+[2025-10-23 15:04:00] 
+1. Parsing DAT file...
+[2025-10-23 15:04:00] 
+2. Saving original HR data...
+[2025-10-23 15:04:01] 
+3. Generating LR samples...
+[2025-10-23 15:04:01]   Generating LR sample with ratio 0.3...
+[2025-10-23 15:04:02]     Original: 30448 nodes
+[2025-10-23 15:04:02]     Downsampled: 30448 nodes
+[2025-10-23 15:04:02]     Connectivity: 60892 triangles
+[2025-10-23 15:04:02]   Generating LR sample with ratio 0.5...
+[2025-10-23 15:04:03]     Original: 30448 nodes
+[2025-10-23 15:04:03]     Downsampled: 30448 nodes
+[2025-10-23 15:04:03]     Connectivity: 60892 triangles
+[2025-10-23 15:04:03]   Generating LR sample with ratio 0.7...
+[2025-10-23 15:04:04]     Original: 30448 nodes
+[2025-10-23 15:04:04]     Downsampled: 30448 nodes
+[2025-10-23 15:04:04]     Connectivity: 60892 triangles
+[2025-10-23 15:04:04] 
+4. Training generator...
+[2025-10-23 15:04:04] Generator parameters: 67,074
+Training generator with early stopping...
+Training parameters:
+  - Epochs: 100
+  - Patience: 20
+  - Learning rate: 1e-3
+  - Device: cpu
+  - HR features shape: torch.Size([30448, 2])
+  - LR samples: 3
+    Epoch 1: Loss = 224341730.666667
+    Epoch 11: Loss = 2254678.000000
+    Epoch 21: Loss = 1497143.000000
+    Epoch 31: Loss = 1281640.666667
+    Epoch 41: Loss = 1225247.833333
+    Epoch 51: Loss = 1178212.458333
+    Epoch 61: Loss = 1140463.750000
+    Epoch 71: Loss = 1105648.333333
+    Epoch 81: Loss = 1064142.000000
+    Epoch 91: Loss = 1042060.770833
+Training completed. Best loss: 1014692.687500
+Training time: 37.15 seconds
+[2025-10-23 15:04:41] Model saved: test_complete_output\03_trained_generator.pth
+[2025-10-23 15:04:42] 
+6. Performing error analysis...
+[2025-10-23 15:04:42]   Computing error analysis 1/3 (ratio=0.3)...
+[2025-10-23 15:04:42]     Ratio 0.3: RMSE=146.843292, MAE=101.327957
+[2025-10-23 15:04:42]   Computing error analysis 2/3 (ratio=0.5)...
+[2025-10-23 15:04:42]     Ratio 0.5: RMSE=146.459335, MAE=101.126282
+[2025-10-23 15:04:42]   Computing error analysis 3/3 (ratio=0.7)...
+[2025-10-23 15:04:42]     Ratio 0.7: RMSE=146.274384, MAE=101.032333
+[2025-10-23 15:04:42] 
+Evaluation report saved: test_complete_output\07_evaluation_report.json
+[2025-10-23 15:04:42] Processing log saved: test_complete_output\06_processing_log.txt
+[2025-10-23 15:04:42] 
+================================================================================
+[2025-10-23 15:04:42] SUCCESS: Complete single file processing pipeline completed!
+[2025-10-23 15:04:42] Results saved to: test_complete_output
+[2025-10-23 15:04:42] Total processing time: 42.36 seconds
+[2025-10-23 15:04:42] ================================================================================

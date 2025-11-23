@@ -1,0 +1,159 @@
+# Default Configuration for GNN-GAN Fluid Super-Resolution
+# =========================================================
+
+# Data Configuration
+data:
+  data_dir: "data1"
+  output_dir: "outputs"
+  cache_dir: "cache"
+  
+  # PLT file parsing
+  plt_parser:
+    encoding: "utf-8"
+    skip_header_lines: 0
+    validate_data: true
+  
+  # Graph construction
+  graph_builder:
+    k_neighbors: 8
+    edge_threshold: 0.1
+    compute_spectral: true
+    max_eigenvalues: 100
+  
+  # Downsampling
+  downsampler:
+    ratios: [0.25, 0.5, 0.75]  # Multiple downsampling ratios
+    methods: ["topological", "geometric", "spectral"]
+    preserve_boundary: true
+
+# Model Configuration
+model:
+  # Generator configuration
+  generator:
+    type: "HybridGenerator"
+    input_dim: 64
+    hidden_dim: 256
+    output_dim: 64
+    num_layers: 6
+    
+    # Spatial domain branch
+    spatial:
+      conv_type: "GraphSAGE"
+      aggregation: "mean"
+      activation: "relu"
+      dropout: 0.1
+    
+    # Spectral domain branch
+    spectral:
+      num_filters: 32
+      filter_type: "chebyshev"
+      polynomial_order: 3
+      
+    # Attention mechanism
+    attention:
+      num_heads: 8
+      hidden_dim: 256
+      dropout: 0.1
+  
+  # Discriminator configuration
+  discriminator:
+    type: "MultiScaleDiscriminator"
+    
+    # Patch discriminator
+    patch:
+      patch_size: 32
+      num_patches: 16
+      hidden_dim: 128
+      num_layers: 4
+    
+    # Spectral discriminator
+    spectral:
+      num_filters: 64
+      filter_scales: [2, 4, 8, 16]
+      hidden_dim: 128
+    
+    # Physics discriminator
+    physics:
+      constraint_types: ["divergence", "vorticity", "nse_residual"]
+      hidden_dim: 64
+      num_layers: 3
+
+# Training Configuration
+training:
+  # Basic training parameters
+  batch_size: 8
+  num_epochs: 1000
+  n_critic: 5  # Number of discriminator updates per generator update
+  
+  # Learning rates
+  generator_lr: 1.0e-4
+  discriminator_lr: 1.0e-4
+  lr_scheduler: "cosine"
+  warmup_epochs: 50
+  
+  # Loss weights
+  loss_weights:
+    gan: 0.01
+    physics: 1.0
+    spectral: 0.1
+    feature_matching: 10.0
+    gradient_penalty: 10.0
+  
+  # Training stability
+  gradient_clip: 1.0
+  spectral_norm: true
+  
+  # Checkpointing
+  save_interval: 100
+  eval_interval: 50
+  max_checkpoints: 5
+
+# Evaluation Configuration
+evaluation:
+  # Quantitative metrics
+  metrics:
+    reconstruction: ["rmse", "mae", "psnr"]
+    physics: ["divergence_l2", "vorticity_error", "nse_residual"]
+    spectral: ["spectral_energy_error", "frequency_response"]
+    engineering: ["lift_coefficient", "drag_coefficient"]
+  
+  # Visualization
+  visualization:
+    save_plots: true
+    plot_formats: ["png", "pdf"]
+    dpi: 300
+    
+  # Benchmarking
+  benchmark:
+    test_sizes: [1000, 5000, 10000, 20000]
+    num_runs: 5
+
+# System Configuration
+system:
+  device: "cuda"  # "cuda", "cpu", or "auto"
+  num_workers: 4
+  pin_memory: true
+  
+  # Logging
+  log_level: "INFO"
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Experiment tracking
+  use_wandb: false
+  use_tensorboard: true
+  
+  # Random seeds
+  seed: 42
+  deterministic: false
+  
+  # Memory management
+  max_memory_gb: 16
+  gradient_checkpointing: false
+
+# Paths
+paths:
+  data_root: "data1"
+  output_root: "outputs"
+  cache_root: "cache"
+  log_root: "logs"
+  checkpoint_root: "checkpoints"
